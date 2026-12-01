@@ -1,266 +1,340 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crhistian Parrado - Senior Systems Administrator</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Segoe UI', Arial, sans-serif; 
-            line-height: 1.6; 
-            color: #333;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        }
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 3px solid #2c3e50;
-        }
-        h1 { 
-            color: #2c3e50; 
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        h2 { 
-            color: #3498db; 
-            margin: 25px 0 15px 0;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #eee;
-        }
-        h3 {
-            color: #2c3e50;
-            margin: 5px 0;
-        }
-        .contact-info {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            text-align: center;
-        }
-        /* ===== ESTILOS PARA BOTONES DE ACCIÓN ===== */
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin: 25px 0;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            min-width: 240px;
-            text-align: center;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .btn-icon {
-            font-size: 1.3em;
-        }
-        
-        .linkedin-btn {
-            background-color: #0077b5;
-            color: white;
-        }
-        
-        .linkedin-btn:hover {
-            background-color: #005582;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
-        }
-        
-        .infojobs-btn {
-            background-color: #FF6B00;
-            color: white;
-        }
-        
-        .infojobs-btn:hover {
-            background-color: #cc5500;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
-        }
-        
-        .standard-links {
-            margin-top: 20px;
-            font-size: 0.95em;
-        }
-        .standard-links a {
-            color: #3498db;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-        .standard-links a:hover {
-            text-decoration: underline;
-        }
-        .job {
-            margin-bottom: 25px;
-            padding: 15px;
-            border-left: 4px solid #3498db;
-            background: #f8f9fa;
-        }
-        .date {
-            color: #7f8c8d;
-            font-style: italic;
-            font-size: 0.9em;
-        }
-        ul {
-            padding-left: 20px;
-            margin: 10px 0;
-        }
-        li {
-            margin: 8px 0;
-        }
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .container { padding: 15px; }
-            h1 { font-size: 2em; }
-        }
-        /* Ajuste para móviles */
-        @media (max-width: 600px) {
-            .action-buttons {
-                flex-direction: column;
-                align-items: center;
-                gap: 15px;
-            }
-            .btn {
-                width: 100%;
-                min-width: auto;
-            }
-        }
-        
-        /* ===== ESTILOS PARA FOTO DE PERFIL ===== */
-        .profile-photo-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-        
-        .profile-photo {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #3498db;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-        
-        /* Ajuste para móviles */
-        @media (max-width: 768px) {
-            .profile-photo {
-                width: 140px;
-                height: 140px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crhistian Parrado — Senior IT Systems Administrator &amp; PAM Specialist</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --slate: #2B547E;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5A6577;
+      --border: #E2E8F0;
+      --pill-bg: #EEF3F9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 2.5rem 2rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 0.3rem; }
+    .subtitle { font-size: 1.05rem; font-weight: 500; color: #DCE8F8; margin-bottom: 1rem; }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      color: #E2ECF9;
+      align-items: center;
+    }
+
+    .contact-bar a {
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .contact-bar a:hover { border-bottom-color: #FFFFFF; }
+
+    .print-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+    main { padding: 2rem 2.5rem 2.5rem; }
+    section { margin-bottom: 2rem; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .summary { font-size: 0.97rem; color: var(--text); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--slate);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+    }
+
+    .skill-card h3 { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin-bottom: 0.45rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    .tag {
+      background: var(--pill-bg);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .role {
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .role:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .role-title { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .role-company { font-weight: 600; color: var(--slate); }
+    .role-meta { font-size: 0.86rem; font-style: italic; color: var(--muted); }
+
+    ul.bullets { margin-left: 1.25rem; font-size: 0.93rem; color: var(--text); }
+    ul.bullets li { margin-bottom: 0.32rem; }
+
+    .project-box {
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .project-box strong { color: var(--navy); }
+
+    .cert-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+
+    .cert-badge {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #1E293B;
+      font-size: 0.83rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .cert-badge.highlight {
+      background: #E8F0FE;
+      border-color: #B6D0FA;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .edu-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .info-block strong { color: var(--navy); display: block; margin-bottom: 0.25rem; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      background: #FAFBFD;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 0.75rem 0.5rem; }
+      header, main { padding: 1.5rem 1.25rem; }
+      h1 { font-size: 1.6rem; }
+      .print-btn { display: none; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; font-size: 11px; line-height: 1.38; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.1rem 1.5rem; }
+      main { padding: 1.1rem 1.5rem; }
+      section { margin-bottom: 1rem; }
+      .role { margin-bottom: 0.75rem; padding-bottom: 0.6rem; }
+      .print-btn, footer { display: none; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <!-- Foto de perfil -->
-            <div class="profile-photo-container">
-                <img src="Photo.jpg" alt="Foto de Crhistian Parrado" class="profile-photo">
-            </div>
-            
-            <h1>Crhistian Parrado</h1>
-            <h2>Senior Systems Administrator</h2>
-        </header>
-        
-        <div class="contact-info">
-            <p>📍 Madrid, Spain | 📧 crhistianparrado@hotmail.com | 📞 +34 671 113 975</p>
-            <!-- Botones principales de acción -->
-            <div class="action-buttons">
-                <a href="https://www.linkedin.com/in/crhistian-parrado-60a84731/" class="btn linkedin-btn" target="_blank">
-                    <span class="btn-icon">💼</span> Ver Perfil en LinkedIn
-                </a>
-                <a href="CV_Crhistian_Parrado_2025_English.pdf" class="btn infojobs-btn" target="_blank">
-                    <span class="btn-icon">📥</span> Descargar CV Inglés (PDF)
-                </a>
-            </div>
-            <!-- Enlaces estándar -->
-            <p class="standard-links">
-                🔗 <a href="https://www.linkedin.com/in/crhistian-parrado-60a84731/">LinkedIn</a> |
-                <a href="https://github.com/crhistianparrado">GitHub</a>
-            </p>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>CRHISTIAN PARRADO</h1>
+          <div class="subtitle">Senior IT Systems Administrator &nbsp;|&nbsp; PAM Administrator (CyberArk) &nbsp;|&nbsp; Wintel &amp; Security Operations</div>
+          <div class="contact-bar">
+            <span>📍 Madrid, Spain</span>
+            <span>✉️ <a href="mailto:crhistianparrado@hotmail.com">crhistianparrado@hotmail.com</a></span>
+            <span>🔗 <a href="https://www.linkedin.com/in/crhistianparrado/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+            <span>💻 <a href="https://github.com/crhistianparrado" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          </div>
         </div>
-        
-        <section>
-            <h2>📋 Resumen Profesional</h2>
-            <p>Administrador de Sistemas Senior con más de 17 años de experiencia gestionando infraestructuras IT complejas, plataformas de virtualización y operaciones de ciberseguridad. Fuerte background en entornos Wintel, CoreOps y proyectos internacionales.</p>
-        </section>
-        
-        <section>
-            <h2>💼 Experiencia Profesional</h2>
-            
-            <div class="job">
-                <h3>Capgemini para Airbus - Senior Systems Administrator (CoreOps – Wintel)</h3>
-                <p class="date">2023-02 - Presente | Madrid, Spain</p>
-                <p>Gestión de sistemas Wintel CoreOps: infraestructuras virtualizadas, remediación de vulnerabilidades, hardening de plataformas y operaciones empresariales.</p>
+        <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Professional Profile</h2>
+        <p class="summary">
+          Senior IT Systems Administrator and Privileged Access Management (PAM) Specialist with over <strong>18 years of experience</strong> managing high-availability, business-critical infrastructures and security operations across international enterprise environments (Airbus, Saint-Gobain, EMA, Mercedes-Benz, ING Bank, Roche, Repsol). Proven hands-on expertise in CyberArk PAM administration, Windows Server &amp; Linux ecosystems, enterprise virtualization, storage/backup, CVE/CVSS vulnerability remediation, and system hardening. Combines deep operational reliability with practical automation and applied Generative AI / agentic workflows in Python.
+        </p>
+      </section>
+
+      <section>
+        <h2>Core Competencies &amp; Technologies</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>PAM, Cybersecurity &amp; IAM</h3>
+            <div class="skill-tags">
+              <span class="tag">CyberArk PAM (Vault/PVWA/CPM/PSM)</span>
+              <span class="tag">PAMonCloud / Privilege Cloud</span>
+              <span class="tag">CyberArk Identity</span>
+              <span class="tag">CrowdStrike Falcon EDR</span>
+              <span class="tag">Qualys VM / VMDR</span>
+              <span class="tag">CVE / CVSS Remediation</span>
+              <span class="tag">System Hardening</span>
+              <span class="tag">Azure AD (Entra ID)</span>
+              <span class="tag">OneLogin / SAML / OAuth / LDAP / SSO</span>
             </div>
-            
-            <div class="job">
-                <h3>Saint-Gobain - Technical Administration Manager (TAM)</h3>
-                <p class="date">2023-02 - 2023-07 | Madrid, Spain</p>
-                <p>Gestión de infraestructura internacional para países mediterráneos, plataformas de virtualización y operaciones IT.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Operating Systems &amp; Core Services</h3>
+            <div class="skill-tags">
+              <span class="tag">Windows Server (2008–2022)</span>
+              <span class="tag">Red Hat Enterprise Linux (RHEL)</span>
+              <span class="tag">SUSE Linux</span>
+              <span class="tag">Active Directory</span>
+              <span class="tag">Group Policies (GPO)</span>
+              <span class="tag">IIS &amp; WSUS</span>
+              <span class="tag">LAPS</span>
+              <span class="tag">DNS / DHCP / TCP/IP</span>
             </div>
-            
-            <div class="job">
-                <h3>CGI - IT Platform Services – Systems Administrator</h3>
-                <p class="date">2022-03 - 2023-02 | Madrid, Spain</p>
-                <p>Gestión de parches, reporte de vulnerabilidades y automatización de servicios de plataforma.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Virtualization, Cloud &amp; Storage</h3>
+            <div class="skill-tags">
+              <span class="tag">VMware vSphere / vCenter / ESXi</span>
+              <span class="tag">VMware Next-Gen Platform (NGP)</span>
+              <span class="tag">Hyper-V &amp; Citrix VDI</span>
+              <span class="tag">AWS Cloud Fundamentals</span>
+              <span class="tag">Microsoft Azure Administration</span>
+              <span class="tag">NetApp (FAS / ONTAP)</span>
+              <span class="tag">Dell EMC &amp; Pure Storage</span>
+              <span class="tag">Commvault v11 / Veeam / NetBackup</span>
             </div>
-        </section>
-        
-        <section>
-            <h2>🛠️ Habilidades Técnicas</h2>
-            <ul>
-                <li><strong>Windows Server / Active Directory / GPO</strong> - Avanzado</li>
-                <li><strong>VMware vSphere / ESXi</strong> - Avanzado</li>
-                <li><strong>PowerShell</strong> - Avanzado</li>
-                <li><strong>Vulnerability Management & Hardening</strong> - Avanzado</li>
-                <li><strong>CyberArk (Certified Trustee)</strong> - Certificado</li>
-                <li><strong>Commvault (Solution Architect)</strong> - Certificado</li>
-                <li><strong>Scrum / Agile</strong> - Experiencia práctica</li>
-            </ul>
-        </section>
-        
-        <section>
-            <h2>🎓 Educación</h2>
-            <ul>
-                <li><strong>Técnico Superior en Desarrollo de Aplicaciones Web</strong><br>Universitat Oberta de Catalunya | 2017 - unfinished</li>
-                <li><strong>Técnico en Instalaciones de Telecomunicaciones (Baja Tensión)</strong><br>Caritas (SGP) | 2002</li>
-                <li><strong>Técnico en Sistemas Microinformáticos y Redes</strong><br>Escuela de Formación Profesional, Madrid | 2000-2001</li>
-                <li><strong>Bachillerato</strong><br>Instituto | 1990-1996</li>
-            </ul>
-        </section>
-        
-        <section>
-            <h2>🌐 Idiomas</h2>
-            <ul>
-                <li><strong>Español:</strong> Nativo</li>
-                <li><strong>Inglés:</strong> B2 (Profesional)</li>
-            </ul>
-        </section>
-    </div>
-</body>
-</html>
+          </div>
+
+          <div class="skill-card">
+            <h3>Automation, Applied AI &amp; ITSM</h3>
+            <div class="skill-tags">
+              <span class="tag">PowerShell</span>
+              <span class="tag">Python &amp; FastAPI</span>
+              <span class="tag">OpenAI Agents SDK</span>
+              <span class="tag">Agentic Systems</span>
+              <span class="tag">Ollama (Qwen3)</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">ITIL &amp; CAB</span>
+              <span class="tag">ServiceNow / Jira / Confluence</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Professional Experience</h2>
+
+        <div class="role">
+          <div class="role-header">
+            <div><span class="role-title">PAM Administrator (CyberArk)</span> &nbsp;|&nbsp; <span class="role-company">Logicalis</span></div>
+            <div class="role-meta">Nov 2026 – Present &nbsp;|&nbsp; Madrid, Spain</div>
+          </div>
+          <ul class="bullets">
+            <li>Administer and maintain enterprise CyberArk Privileged Access Management (PAM) infrastructure, ensuring high availability, vault security, and operational continuity.</li>
+            <li>Manage privileged account onboarding, credential rotation policies, access controls, and privileged session approvals in alignment with enterprise security standards.</li>
+            <li>Support system hardening, audit compliance, and incident/change resolution across critical Windows and Linux environments.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div><span class="role-title">Sr. Systems Administrator (CIS / CoreOps)</span> &nbsp;|&nbsp; <span class="role-company">Capgemini (for Airbus)</span></div>
+            <div class="role-meta">Jun 2023 – Jul 2026 &nbsp;|&nbsp; Madrid, Spain</div>
+          </div>
+          <ul class="bullets">
+            <li>Managed virtualized infrastructures and Wintel systems within the CoreOps team supporting global Airbus environments (AH, AC, OS4).</li>
+            <li>Diagnosed and remediated security vulnerabilities (CVEs), assessing CVSS severity and executing remediation workflows defined by cybersecurity teams.</li>
+            <li>Provided technical support, verification, and system hardening during infrastructure migrations to the VMware Next-Gen Platform (NGP), collaborating with L3 teams on continuous improvement and major incidents.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div><span class="role-title">Technical Administration Manager (TAM)</span> &nbsp;|&nbsp; <span class="role-company">Saint-Gobain Mediterranean Countries</span></div>
+            <div class="role-meta">Feb 2023 – Jul 2023 &nbsp;|&nbsp; Madrid, Spain</div>
+          </div>
+          <ul class="bullets">
+            <li>Coordinated international infrastructure projects and
