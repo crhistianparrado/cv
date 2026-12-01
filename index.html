@@ -6,333 +6,466 @@
   <title>Crhistian Parrado — Senior IT Systems Administrator &amp; PAM Specialist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sidebar-bg: #0f172a;
-      --sidebar-accent: #38bdf8;
-      --sidebar-text: #e2e8f0;
-      --sidebar-muted: #94a3b8;
-      --main-bg: #ffffff;
-      --page-bg: #f1f5f9;
-      --primary: #0f172a;
-      --accent: #0284c7;
+      --navy: #243447;
+      --coral: #d9534f;
+      --bg: #eef2f6;
+      --paper: #ffffff;
       --text: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
+      --soft: #f8fafc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--page-bg);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      line-height: 1.5;
+      padding: 28px 14px;
     }
 
-    .wrapper {
-      max-width: 1080px;
+    .sheet {
+      max-width: 980px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      background: var(--main-bg);
-      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+      padding: 32px 36px 36px;
     }
 
-    /* SIDEBAR */
-    .sidebar {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-      color: var(--sidebar-text);
-      padding: 2.25rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-    }
-
-    .profile-photo-wrap {
-      text-align: center;
-    }
-
-    .profile-photo {
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--sidebar-accent);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      margin-bottom: 1rem;
-    }
-
-    .sidebar h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.3px;
-      line-height: 1.25;
-      margin-bottom: 0.35rem;
-    }
-
-    .sidebar .tagline {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--sidebar-accent);
-      line-height: 1.4;
-    }
-
-    .side-section h2 {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--sidebar-accent);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-      padding-bottom: 0.4rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-    }
-
-    .contact-list a {
-      color: var(--sidebar-text);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .contact-list a:hover {
-      color: var(--sidebar-accent);
-    }
-
-    .skill-group {
-      margin-bottom: 1rem;
-    }
-
-    .skill-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .skill-group-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 0.35rem;
-    }
-
-    .skill-group p {
-      font-size: 0.8rem;
-      color: var(--sidebar-muted);
-      line-height: 1.45;
-    }
-
-    .lang-item {
-      font-size: 0.84rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .lang-item span {
-      color: var(--sidebar-muted);
-      display: block;
-      font-size: 0.78rem;
-    }
-
-    .btn-print {
-      margin-top: auto;
-      background: var(--sidebar-accent);
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      padding: 0.65rem 1rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .btn-print:hover {
-      opacity: 0.9;
-    }
-
-    /* MAIN CONTENT */
-    .main {
-      padding: 2.5rem 2.75rem;
-    }
-
-    .main-section {
-      margin-bottom: 2.1rem;
-    }
-
-    .main-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .main-section h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--primary);
-      display: flex;
+    /* TOP HEADER LIKE EXAMPLE */
+    .top-header {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
       align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
+      margin-bottom: 24px;
     }
 
-    .main-section h2::after {
-      content: "";
-      flex: 1;
-      height: 1.5px;
-      background: var(--border);
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
     }
 
-    .summary {
-      font-size: 0.93rem;
+    .avatar {
+      width: 142px;
+      height: 142px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 3px solid var(--navy);
+      box-shadow: 0 8px 18px rgba(36, 52, 71, 0.16);
+    }
+
+    .role-kicker {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .name-banner {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .name-banner h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .contact-strip a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-strip a:hover {
+      color: var(--coral);
+      text-decoration: underline;
+    }
+
+    /* TWO COLUMNS */
+    .columns {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sec-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--coral);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 5px;
+      margin: 20px 0 11px;
+    }
+
+    .col-left .sec-title:first-child,
+    .col-right .sec-title:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      font-size: 13.2px;
       color: var(--text);
     }
 
-    /* Timeline Experience */
-    .timeline {
-      border-left: 2px solid #cbd5e1;
-      padding-left: 1.35rem;
-      margin-left: 0.35rem;
+    .edu-entry {
+      margin-bottom: 12px;
     }
 
-    .job {
-      position: relative;
-      margin-bottom: 1.45rem;
+    .edu-entry .degree {
+      font-size: 13.2px;
+      font-weight: 700;
+      color: var(--navy);
     }
 
-    .job:last-child {
-      margin-bottom: 0;
+    .edu-entry .place {
+      font-size: 12.2px;
+      color: var(--muted);
     }
 
-    .job::before {
-      content: "";
-      position: absolute;
-      left: -1.72rem;
-      top: 0.38rem;
+    /* SKILL METER / BARS LIKE EXAMPLE */
+    .skill-row {
+      margin-bottom: 10px;
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 0 2px var(--accent);
+      background: #cbd5e1;
     }
 
-    .job-header {
+    .dot.active {
+      background: var(--coral);
+    }
+
+    .stack-note {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 12.2px;
+      line-height: 1.48;
+      margin-top: 12px;
+    }
+
+    .stack-note strong {
+      color: var(--navy);
+    }
+
+    /* EXPERIENCE */
+    .exp-item {
+      margin-bottom: 15px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .exp-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.25rem 0.75rem;
-      margin-bottom: 0.35rem;
+      gap: 6px;
+      margin-bottom: 2px;
     }
 
-    .job-title {
-      font-size: 0.97rem;
+    .exp-company {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .exp-period {
+      font-size: 11.8px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--coral);
     }
 
-    .job-company {
-      color: var(--accent);
-      font-weight: 600;
+    .exp-role {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
     }
 
-    .job-date {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
+    .exp-item ul {
+      margin-left: 16px;
+      font-size: 12.8px;
     }
 
-    .job ul {
-      margin-left: 1.15rem;
-      font-size: 0.89rem;
+    .exp-item li {
+      margin-bottom: 3px;
     }
 
-    .job li {
-      margin-bottom: 0.28rem;
-    }
-
-    /* Project Card */
-    .project-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.2rem;
-      font-size: 0.89rem;
-    }
-
-    .project-card strong {
-      color: var(--primary);
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 0.25rem;
-    }
-
-    /* Certifications Grid */
-    .certs-grid {
+    .two-col-mini {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.55rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 6px;
     }
 
-    .cert-item {
-      background: #f8fafc;
+    .mini-box {
+      background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--primary);
+      padding: 11px 13px;
+      font-size: 12.5px;
     }
 
-    .cert-item.featured {
-      background: #f0f9ff;
-      border-color: #bae6fd;
-      font-weight: 600;
+    .mini-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      margin-bottom: 4px;
     }
 
-    @media (max-width: 820px) {
-      .wrapper {
-        grid-template-columns: 1fr;
-      }
-      .main {
-        padding: 1.75rem 1.4rem;
-      }
+    .certs-compact {
+      font-size: 12.5px;
+      line-height: 1.52;
     }
 
-    @media print {
-      body { background: #fff; padding: 0; }
-      .wrapper { box-shadow: none; border-radius: 0; max-width: 100%; grid-template-columns: 260px 1fr; }
-      .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.5rem 1.2rem; }
-      .main { padding: 1.5rem 1.75rem; }
-      .btn-print { display: none; }
+    .certs-compact strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 800px) {
+      .sheet { padding: 22px 18px; }
+      .top-header { grid-template-columns: 1fr; text-align: center; }
+      .contact-strip { justify-content: center; }
+      .columns { grid-template-columns: 1fr; }
+      .two-col-mini { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <!-- LEFT SIDEBAR -->
-    <aside class="sidebar">
-      <div class="profile-photo-wrap">
-        <img src="Photo.jpg" alt="Crhistian Parrado" class="profile-photo" />
-        <h1>Crhistian Parrado</h1>
-        <div class="tagline">Senior IT Systems Administrator &amp; PAM Specialist (CyberArk)</div>
+  <div class="sheet">
+    <header class="top-header">
+      <div class="avatar-wrap">
+        <img src="Photo.jpg" alt="Crhistian Parrado" class="avatar" />
       </div>
+      <div>
+        <div class="role-kicker">PAM Administrator (CyberArk) &bull; Wintel &amp; Security Ops</div>
+        <div class="name-banner">
+          <h1>Crhistian Parrado</h1>
+        </div>
+        <div class="contact-strip">
+          <span>Madrid, Spain</span>
+          <a href="mailto:crhistianparrado@hotmail.com">crhistianparrado@hotmail.com</a>
+          <a href="https://www.linkedin.com/in/crhistianparrado/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/crhistianparrado" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </header>
 
-      <div class="side-
+    <div class="columns">
+      <aside class="col-left">
+        <h2 class="sec-title">About Me</h2>
+        <p>
+          Senior IT Systems Administrator and Privileged Access Management (PAM) Specialist with over <strong>18 years of experience</strong> managing high-availability infrastructure and security operations for enterprise clients (Airbus, Saint-Gobain, EMA, Mercedes-Benz, ING Bank, Roche, Repsol). Combines CyberArk PAM, Wintel/Linux, virtualization, storage and CVE/CVSS hardening with practical automation and applied AI in Python.
+        </p>
+
+        <h2 class="sec-title">Education</h2>
+        <div class="edu-entry">
+          <div class="degree">Higher Technician in Microcomputer Systems &amp; Networks</div>
+          <div class="place">Madrid, Spain</div>
+        </div>
+        <div class="edu-entry">
+          <div class="degree">Low Voltage Systems Technician</div>
+          <div class="place">Madrid, Spain</div>
+        </div>
+
+        <h2 class="sec-title">Core Skills</h2>
+        <div class="skill-row">
+          <div class="skill-label"><span>CyberArk PAM &amp; IAM</span></div>
+          <div class="dots">
+            <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Windows Server &amp; Linux</span></div>
+          <div class="dots">
+            <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>VMware, Hyper-V &amp; Storage</span></div>
+          <div class="dots">
+            <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>CrowdStrike, Qualys &amp; CVE</span></div>
+          <div class="dots">
+            <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>PowerShell, Python &amp; AI Agents</span></div>
+          <div class="dots">
+            <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="stack-note">
+          <strong>Tech Stack:</strong> CyberArk (Vault, PVWA, CPM, PSM, PAMonCloud, Identity), Windows Server (2008–2022), RHEL, SUSE, Active Directory, GPO, WSUS, LAPS, VMware vSphere/NGP, Citrix VDI, NetApp, Dell EMC, Pure Storage, Commvault v11, Veeam, NetBackup, Azure AD, OneLogin, SAML/OAuth/SSO, FastAPI, OpenAI Agents SDK, Ollama (Qwen3), ServiceNow, ITIL.
+        </div>
+
+        <h2 class="sec-title">Languages</h2>
+        <p>
+          <strong>Spanish:</strong> Native<br />
+          <strong>English:</strong> BULATS CEFR Level B2 (Professional Working Proficiency)
+        </p>
+      </aside>
+
+      <main class="col-right">
+        <h2 class="sec-title">Work Experience</h2>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">Logicalis &bull; Madrid</span>
+            <span class="exp-period">Nov 2026 – Present</span>
+          </div>
+          <div class="exp-role">PAM Administrator (CyberArk)</div>
+          <ul>
+            <li>Administer and maintain enterprise CyberArk PAM infrastructure, ensuring high availability, vault security and operational continuity.</li>
+            <li>Manage privileged account onboarding, credential rotation policies, access controls and privileged session approvals.</li>
+            <li>Support system hardening, audit compliance and incident/change resolution across critical Windows and Linux systems.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">Capgemini (for Airbus) &bull; Madrid</span>
+            <span class="exp-period">Jun 2023 – Jul 2026</span>
+          </div>
+          <div class="exp-role">Sr. Systems Administrator (CIS / CoreOps)</div>
+          <ul>
+            <li>Managed virtualized infrastructures and Wintel systems supporting global Airbus environments (AH, AC, OS4).</li>
+            <li>Diagnosed and remediated security vulnerabilities (CVEs), evaluating CVSS severity and executing remediation workflows.</li>
+            <li>Supported migrations to VMware Next-Gen Platform (NGP), system hardening and L3 collaboration on major incidents.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">Saint-Gobain Mediterranean &bull; Madrid</span>
+            <span class="exp-period">Feb 2023 – Jul 2023</span>
+          </div>
+          <div class="exp-role">Technical Administration Manager (TAM)</div>
+          <ul>
+            <li>Coordinated international infrastructure projects and virtualized platforms in a bilingual environment (ES/EN).</li>
+            <li>Administered Windows Server, AD, PowerShell, WSUS, IIS, VMware vSphere/ESXi, Red Hat Linux/Satellite and NetApp storage.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">CGI &bull; Madrid</span>
+            <span class="exp-period">Mar 2022 – Feb 2023</span>
+          </div>
+          <div class="exp-role">Systems Administrator (IT Platform Services &amp; Security)</div>
+          <ul>
+            <li>Automated security patching, OS updates and app deployments using PowerShell, AD, Hyper-V, WSUS and LAPS.</li>
+            <li>Generated CVE/CVSS vulnerability reports and executed MSRC remediation workflows via Ivanti.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">Everis (EMA) &bull; Capgemini (Airbus) &bull; General Software (Mercedes-Benz)</span>
+            <span class="exp-period">Dec 2020 – Oct 2021</span>
+          </div>
+          <div class="exp-role">Sr. Systems, IAM &amp; ITOps Administrator</div>
+          <ul>
+            <li><strong>EMA (Everis):</strong> L3 physical/virtual Windows Server, RHEL, Red Hat Satellite, VMware, Dell EMC and Commvault v11.</li>
+            <li><strong>Airbus (Capgemini):</strong> Enterprise IAM, JML/IGA lifecycles, OneLogin, SAML, OAuth, LDAP and SSO across Windows/Linux.</li>
+            <li><strong>Mercedes-Benz Iberia:</strong> Iberia CAB member for high-risk RFCs, CrowdStrike Falcon deployment and Qualys VM reporting.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">Cibernos, Econocom (ING), TCS (Roche), COS (Repsol), Sermicro, ONO</span>
+            <span class="exp-period">2008 – 2020</span>
+          </div>
+          <div class="exp-role">Systems, Storage &amp; Security Administrator</div>
+          <ul>
+            <li>Managed Windows, RHEL/SUSE/Unix servers, VMware vSphere, Hyper-V, Citrix VDI, HP iLO, NetApp FAS, Pure Storage, Dell EMC VNX, Commvault, Veeam, NetBackup, RSA SecurID, FortiGate, Grafana/Icinga2 and ServiceNow.</li>
+          </ul>
+        </div>
+
+        <h2 class="sec-title">Certifications &amp; Project</h2>
+        <div class="certs-compact">
+          <strong>Recent &amp; Key Certifications:</strong> CyberArk Certified Trustee; CyberArk University: PAMonCloud Image Building on AWS (Oct 2026) &amp; Identity – Workforce Password Management (Oct 2026); Qualys VMDR (Nov 2026); OpenAI: Design and Build Agentic Systems (Nov 2026); AWS SimuLearn Cloud Practitioner Badge (Nov 2026); Microsoft IT Support Specialist (Coursera, Jun 2025); Google Cybersecurity Specialization (Coursera, Sep 2023); Microsoft Azure Admin (Skillsoft, Jul 2022); Commvault 11.20 (CVSA), CSFPC, ISO 27001/GDPR, ITIL, Scrum, CCNA, Linux LPIC-1/Red Hat, Veeam &amp; Pure Storage.
+        </div>
+
+        <div class="two-col-mini">
+          <div class="mini-box">
+            <strong>NOVA Customer Support</strong>
+            Local multi-agent support app built with Python, FastAPI, OpenAI Agents SDK and Qwen3 via Ollama (handoffs, tool calling, SQLite, validation &amp; tests).
+          </div>
+          <div class="mini-box">
+            <strong>Highlights</strong>
+            18+ years in enterprise infra, PAM &amp; security operations across aviation, pharma, banking, energy and industrial leaders.
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
